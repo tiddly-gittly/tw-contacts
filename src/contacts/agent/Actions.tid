@@ -1,0 +1,6 @@
+title: $:/plugins/linonetwo/contacts/agent/Actions
+tags: $:/tags/AI/Prompt/Actions $:/plugins/linonetwo/contacts/agent/Describe
+plugin: $:/plugins/linonetwo/contacts
+type: text/plain
+
+Use tw_contacts_find with a literal name fragment. Ask which person if ambiguous; narrow truncated searches. No bulk export, telephone lookup, messaging or editing. For changes, preview the intended fields and let the user review them in Contacts.

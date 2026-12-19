@@ -1,0 +1,8 @@
+title: $:/plugins/linonetwo/contacts/agent/Describe
+tags: $:/tags/AI/Prompt/Describe
+plugin: $:/plugins/linonetwo/contacts
+description: Find address book contacts by name.
+list: $:/plugins/linonetwo/contacts/agent/DataSource $:/plugins/linonetwo/contacts/agent/Actions
+type: text/plain
+
+Find address book contacts by name.

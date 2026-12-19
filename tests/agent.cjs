@@ -1,0 +1,36 @@
+// After `pnpm exec tiddlywiki-plugin-dev build --output dist`: node tests/agent.cjs
+const assert = require('node:assert/strict');
+const tw = require('tiddlywiki').TiddlyWiki();
+const plugin = require('../dist/$__plugins_linonetwo_contacts.json');
+tw.preloadTiddler(plugin);
+tw.boot.argv = [require('node:path').join(__dirname, 'empty'), '--version'];
+tw.boot.boot(() => {
+  const wiki = tw.wiki;
+  const fields = role => wiki.getTiddler(`${plugin.title}/agent/${role}`).fields;
+  for (const role of ['Describe', 'DataSource', 'Actions']) {
+    assert.equal(fields(role).plugin, plugin.title);
+    assert.ok(wiki.getTiddlersWithTag(`$:/tags/AI/Prompt/${role}`).includes(fields(role).title));
+  }
+  assert.ok(fields('Describe').text.length < 100);
+  const tool = fields('Find');
+  assert.ok(tool.tags.includes('$:/tags/AI/Tool'));
+  assert.equal(tw.modules.titles[tool.module].moduleType, 'tidgi-ai-tool');
+  assert.equal(JSON.parse(tool.parameters).additionalProperties, false);
+  const find = name => tw.modules.execute(tool.module).execute({ name }, { $tw: tw });
+  wiki.addTiddler({ title: `${plugin.title}/configs/tags/contact`, text: '[[Work contacts]]' });
+  wiki.addTiddler({ title: 'Alice', tags: ['Contact', '联系人'], telephone: 'secret', text: 'private' });
+  wiki.addTiddler({ title: 'Alice B', tags: ['联系人'] });
+  wiki.addTiddler({ title: 'ID3', tags: ['Work contacts'], caption: 'Alice C' });
+  wiki.addTiddler({ title: 'Alice D', tags: ['Contact'], 'draft.of': '' });
+  wiki.addTiddler({ title: '$:/Alice', tags: ['Contact'] });
+  wiki.addTiddler({ title: 'Alice notes', text: 'Alice' });
+  assert.deepEqual(Array.from(wiki.filterTiddlers(fields('DataSource').filter)), ['Alice', 'Alice B']);
+  assert.deepEqual(Array.from(find('alICE').names).sort(), ['Alice', 'Alice B', 'Alice C']);
+  assert.doesNotMatch(JSON.stringify(find('Alice')), /secret|private|ID3/);
+  assert.equal(find('] [all[tiddlers]]').names.length, 0);
+  assert.throws(() => find('  '));
+  for (let i = 0; i < 4; i++) wiki.addTiddler({ title: `Alice ${i}`, tags: ['Contact'] });
+  assert.equal(find('Alice').names.length, 5);
+  assert.equal(find('Alice').truncated, true);
+  console.log('Contacts guide, tag selection, literal search and projection OK');
+});

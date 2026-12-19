@@ -1,0 +1,10 @@
+title: $:/plugins/linonetwo/contacts/agent/Find
+tags: $:/tags/AI/Tool
+name: tw_contacts_find
+description: Find up to 5 contact names by literal title or caption fragment. No contact details.
+kind: module
+location: wiki
+module: $:/plugins/linonetwo/contacts/agent/find.js
+parameters: {"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":60}},"required":["name"],"additionalProperties":false}
+
+Read-only. [[Usage and limitations|$:/plugins/linonetwo/contacts/agent/Actions]]
