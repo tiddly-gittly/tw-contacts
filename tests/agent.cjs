@@ -14,6 +14,7 @@ tw.boot.boot(() => {
   assert.ok(fields('Describe').text.length < 100);
   assert.equal(fields('Describe').text.trim(), fields('Describe').description);
   const tool = fields('Find');
+  for (const term of ['联系人', '通讯录', '姓名']) assert.ok(tool.description.includes(term));
   assert.ok(tool.tags.includes('$:/tags/AI/Tool'));
   assert.equal(tw.modules.titles[tool.module].moduleType, 'tidgi-ai-tool');
   assert.equal(JSON.parse(tool.parameters).additionalProperties, false);
@@ -33,5 +34,8 @@ tw.boot.boot(() => {
   for (let i = 0; i < 4; i++) wiki.addTiddler({ title: `Alice ${i}`, tags: ['Contact'] });
   assert.equal(find('Alice').names.length, 5);
   assert.equal(find('Alice').truncated, true);
+  for (const title of ['Work/36', 'Private/47']) wiki.addTiddler({ title, tags: ['联系人'], caption: '同名' });
+  assert.deepEqual(Array.from(find('同名').names), ['同名', '同名']);
+  assert.doesNotMatch(JSON.stringify(find('同名')), /Work|Private/);
   console.log('Contacts guide, tag selection, literal search and projection OK');
 });

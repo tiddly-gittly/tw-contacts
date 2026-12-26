@@ -1,7 +1,7 @@
 title: $:/plugins/linonetwo/contacts/agent/Find
 tags: $:/tags/AI/Tool
 name: tw_contacts_find
-description: 按姓名片段在标题或 caption 中做字面匹配。最多返回 5 个显示名，不读取电话字段或正文。
+description: 按姓名片段查通讯录联系人，字面匹配标题或 caption。最多返回 5 个显示名，不读电话字段或正文。
 kind: module
 location: wiki
 module: $:/plugins/linonetwo/contacts/agent/find.js

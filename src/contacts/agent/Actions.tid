@@ -3,4 +3,4 @@ tags: $:/tags/AI/Prompt/Actions $:/plugins/linonetwo/contacts/agent/Describe
 plugin: $:/plugins/linonetwo/contacts
 type: text/plain
 
-把姓名片段原样传给 tw_contacts_find。结果截断时请用户补全姓名；多人匹配时先问指哪位。不批量导出、不查电话、不发消息、不修改。若要修改，先列出拟改字段，请用户在通讯录中核对并操作。
+把姓名片段原样传给 tw_contacts_find。截断时请补全姓名，不报确切总数。多人匹配且需要选人时先询问；显示名相同则请用户在通讯录核对，不猜身份。不批量导出、不查电话、不发消息。若要修改，只列出拟改字段供用户自行操作。
