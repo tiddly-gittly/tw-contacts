@@ -3,7 +3,7 @@ tags: $:/tags/AI/Tool
 name: tw_contacts_find
 description: 按姓名片段查通讯录联系人，字面匹配标题或 caption。最多返回 5 个显示名，不读电话字段或正文。
 kind: module
-location: wiki
+language: zh-Hans
 module: $:/plugins/linonetwo/contacts/agent/find.js
 parameters: {"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":60}},"required":["name"],"additionalProperties":false}
 

@@ -1,8 +1,6 @@
 title: $:/plugins/linonetwo/contacts/agent/Describe
 tags: $:/tags/AI/Prompt/Describe
-plugin: $:/plugins/linonetwo/contacts
-description: 按姓名查通讯录中的联系人。
-list: $:/plugins/linonetwo/contacts/agent/DataSource $:/plugins/linonetwo/contacts/agent/Actions
+language: zh-Hans
 type: text/plain
 
 按姓名查通讯录中的联系人。

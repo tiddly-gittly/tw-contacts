@@ -6,18 +6,31 @@ tw.preloadTiddler(plugin);
 tw.boot.argv = [require('node:path').join(__dirname, 'empty'), '--version'];
 tw.boot.boot(() => {
   const wiki = tw.wiki;
-  const fields = role => wiki.getTiddler(`${plugin.title}/agent/${role}`).fields;
+  function fields(role) {
+    const title = `${plugin.title}/agent/${role}`;
+    assert.equal(wiki.getShadowSource(title), plugin.title);
+    const data = wiki.getTiddler(title).fields;
+    assert.equal(data.language, 'zh-Hans');
+    return data;
+  }
   for (const role of ['Describe', 'DataSource', 'Actions']) {
-    assert.equal(fields(role).plugin, plugin.title);
-    assert.ok(wiki.getTiddlersWithTag(`$:/tags/AI/Prompt/${role}`).includes(fields(role).title));
+    const prompt = fields(role);
+    assert.deepEqual(Array.from(prompt.tags), [`$:/tags/AI/Prompt/${role}`]);
+    assert.equal(prompt.type, 'text/plain');
+    assert.ok(prompt.text.trim());
   }
   assert.ok(fields('Describe').text.length < 100);
-  assert.equal(fields('Describe').text.trim(), fields('Describe').description);
   const tool = fields('Find');
   for (const term of ['联系人', '通讯录', '姓名']) assert.ok(tool.description.includes(term));
-  assert.ok(tool.tags.includes('$:/tags/AI/Tool'));
+  assert.deepEqual(Array.from(tool.tags), ['$:/tags/AI/Tool']);
+  assert.equal(tool.name, 'tw_contacts_find');
+  assert.equal(tool.kind, 'module');
   assert.equal(tw.modules.titles[tool.module].moduleType, 'tidgi-ai-tool');
-  assert.equal(JSON.parse(tool.parameters).additionalProperties, false);
+  const schema = JSON.parse(tool.parameters);
+  assert.equal(schema.type, 'object');
+  assert.equal(schema.additionalProperties, false);
+  assert.deepEqual(schema.required, ['name']);
+  assert.deepEqual(schema.properties.name, { type: 'string', minLength: 1, maxLength: 60 });
   const find = name => tw.modules.execute(tool.module).execute({ name }, { $tw: tw });
   wiki.addTiddler({ title: `${plugin.title}/configs/tags/contact`, text: '[[Work contacts]]' });
   wiki.addTiddler({ title: 'Alice', tags: ['Contact', '联系人'], telephone: 'secret', text: 'private' });

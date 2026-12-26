@@ -1,6 +1,7 @@
 title: $:/plugins/linonetwo/contacts/agent/DataSource
-tags: $:/tags/AI/Prompt/DataSource $:/plugins/linonetwo/contacts/agent/Describe
-plugin: $:/plugins/linonetwo/contacts
+tags: $:/tags/AI/Prompt/DataSource
+language: zh-Hans
+caption: 联系人标签与自定义分组
 type: text/plain
 filter: [tag[Contact]] [tag[联系人]] +[is[tiddler]!is[system]!is[draft]sort[title]]
 
