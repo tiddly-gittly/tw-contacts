@@ -19,7 +19,12 @@ tw.boot.boot(() => {
     assert.equal(prompt.type, 'text/plain');
     assert.ok(prompt.text.trim());
   }
+  // A host can load the overview by tag without knowing the plugin's file layout.
+  const overview = wiki.filterTiddlers('[all[tiddlers+shadows]tag[$:/tags/AI/Prompt/Describe]!is[draft]]');
+  assert.deepEqual(Array.from(overview, title => wiki.getTiddlerText(title)), [fields('Describe').text]);
   assert.ok(fields('Describe').text.length < 100);
+  assert.match(fields('Describe').text, /姓名.*通讯录.*显示名/);
+  assert.doesNotMatch(fields('Describe').text, /tw_contacts_|DataSource|Actions|Tool|\$:\/|filter:/);
   const tool = fields('Find');
   for (const term of ['联系人', '通讯录', '姓名']) assert.ok(tool.description.includes(term));
   assert.deepEqual(Array.from(tool.tags), ['$:/tags/AI/Tool']);
@@ -30,6 +35,7 @@ tw.boot.boot(() => {
   assert.equal(schema.type, 'object');
   assert.equal(schema.additionalProperties, false);
   assert.deepEqual(schema.required, ['name']);
+  assert.ok(fields('Actions').text.includes(`${tool.name}({${schema.required.join(', ')}})`));
   assert.deepEqual(schema.properties.name, { type: 'string', minLength: 1, maxLength: 60 });
   const find = name => tw.modules.execute(tool.module).execute({ name }, { $tw: tw });
   wiki.addTiddler({ title: `${plugin.title}/configs/tags/contact`, text: '[[Work contacts]]' });
