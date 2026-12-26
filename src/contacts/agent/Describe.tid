@@ -1,8 +1,8 @@
 title: $:/plugins/linonetwo/contacts/agent/Describe
 tags: $:/tags/AI/Prompt/Describe
 plugin: $:/plugins/linonetwo/contacts
-description: Find address book contacts by name.
+description: 按姓名查通讯录中的联系人。
 list: $:/plugins/linonetwo/contacts/agent/DataSource $:/plugins/linonetwo/contacts/agent/Actions
 type: text/plain
 
-Find address book contacts by name.
+按姓名查通讯录中的联系人。

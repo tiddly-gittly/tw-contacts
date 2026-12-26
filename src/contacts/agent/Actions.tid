@@ -3,4 +3,4 @@ tags: $:/tags/AI/Prompt/Actions $:/plugins/linonetwo/contacts/agent/Describe
 plugin: $:/plugins/linonetwo/contacts
 type: text/plain
 
-Use tw_contacts_find with a literal name fragment. Ask which person if ambiguous; narrow truncated searches. No bulk export, telephone lookup, messaging or editing. For changes, preview the intended fields and let the user review them in Contacts.
+把姓名片段原样传给 tw_contacts_find。结果截断时请用户补全姓名；多人匹配时先问指哪位。不批量导出、不查电话、不发消息、不修改。若要修改，先列出拟改字段，请用户在通讯录中核对并操作。

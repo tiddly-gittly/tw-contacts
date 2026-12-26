@@ -1,10 +1,10 @@
 title: $:/plugins/linonetwo/contacts/agent/Find
 tags: $:/tags/AI/Tool
 name: tw_contacts_find
-description: Find up to 5 contact names by literal title or caption fragment. No contact details.
+description: 按姓名片段在标题或 caption 中做字面匹配。最多返回 5 个显示名，不读取电话字段或正文。
 kind: module
 location: wiki
 module: $:/plugins/linonetwo/contacts/agent/find.js
 parameters: {"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":60}},"required":["name"],"additionalProperties":false}
 
-Read-only. [[Usage and limitations|$:/plugins/linonetwo/contacts/agent/Actions]]
+只读。[[用法与限制|$:/plugins/linonetwo/contacts/agent/Actions]]

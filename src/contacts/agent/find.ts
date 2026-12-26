@@ -1,7 +1,7 @@
 import type { ITiddlyWiki } from 'tiddlywiki';
 
 export function execute({ name }: { name: string }, { $tw }: { $tw: ITiddlyWiki }) {
-  if (typeof name !== 'string' || !name.trim() || name.length > 60) throw new Error('Provide a contact name');
+  if (typeof name !== 'string' || !name.trim() || name.length > 60) throw new Error('请提供非空的联系人姓名片段，最多 60 个字符');
   const { wiki } = $tw;
   const query = name.trim().toLowerCase();
   const names = [];
