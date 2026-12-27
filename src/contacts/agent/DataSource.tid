@@ -2,6 +2,7 @@ title: $:/plugins/linonetwo/contacts/agent/DataSource
 tags: $:/tags/AI/Prompt/DataSource
 language: zh-Hans
 caption: 按姓名查找联系人
+description: 在标题和显示名中匹配姓名片段，范围包括通讯录设置中的自定义分组。
 type: text/plain
 filter: [[Contact]] [[联系人]] [list[$:/plugins/linonetwo/contacts/configs/tags/contact!!text]] +[tagging[]is[tiddler]!is[system]!is[draft]sort[title]]
 
