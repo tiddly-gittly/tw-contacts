@@ -9,7 +9,7 @@ describe('Contacts agent', function() {
       expect($tw.wiki.getTiddler(title).fields.language).toBe('zh-Hans');
     }
     expect($tw.wiki.getTiddlerText(`${plugin}/agent/Describe`)).toMatch(/姓名.*通讯录.*联系人/);
-    expect(source.fields.description?.trim()).toBeTruthy();
+    expect(source.fields.description).toContain('contactName');
     expect($tw.wiki.getTiddlersWithTag('$:/tags/AI/Prompt/Actions')).toEqual([]);
     expect($tw.wiki.getTiddlersWithTag('$:/tags/AI/Tool')).toEqual([]);
   });
@@ -27,12 +27,15 @@ describe('Contacts agent', function() {
       { title: '小林草稿', tags: ['联系人'], 'draft.of': '小林同学' },
       { title: '$:/小林', tags: ['Contact'] },
     ]);
-    const example = source.fields.text.split('\n').find(line => line.startsWith('[subfilter'));
+    const find = contactName => wiki.filterTiddlers(source.fields.filter, $tw.rootWidget.makeFakeWidgetWithVariables({ contactName }));
     expect(wiki.filterTiddlers(source.fields.filter)).toEqual(['Alice', 'Bob', '小林同学']);
-    expect(wiki.filterTiddlers(example)).toEqual(['小林同学']);
+    expect(find('小林')).toEqual(['小林同学']);
     wiki.addTiddler({ title: `${plugin}/configs/tags/contact`, text: '[[Work contacts]] Colleagues' });
-    expect(wiki.filterTiddlers(example)).toEqual(['ID1', 'ID2', '小林同学']);
-    expect(wiki.filterTiddlers(example.replace('小林', 'aLi'))).toEqual(['Alice']);
-    expect(wiki.filterTiddlers(example.replace('小林', '王明'))).toEqual([]);
+    expect(find('小林')).toEqual(['ID1', 'ID2', '小林同学']);
+    expect(find('aLi')).toEqual(['Alice']);
+    expect(find('王明')).toEqual([]);
+    wiki.addTiddler({ title: 'ID3', tags: ['Colleagues'], caption: 'Lin [A+B]' });
+    expect(find('[A+B]')).toEqual(['ID3']);
+    expect(find('')).toEqual(wiki.filterTiddlers(source.fields.filter));
   });
 });
