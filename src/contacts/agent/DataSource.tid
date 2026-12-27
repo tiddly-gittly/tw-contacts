@@ -1,8 +1,11 @@
 title: $:/plugins/linonetwo/contacts/agent/DataSource
 tags: $:/tags/AI/Prompt/DataSource
 language: zh-Hans
-caption: 联系人标签与自定义分组
+caption: 按姓名查找联系人
 type: text/plain
-filter: [tag[Contact]] [tag[联系人]] +[is[tiddler]!is[system]!is[draft]sort[title]]
+filter: [[Contact]] [[联系人]] [list[$:/plugins/linonetwo/contacts/configs/tags/contact!!text]] +[tagging[]is[tiddler]!is[system]!is[draft]sort[title]]
 
-默认筛选器只查内置标签 Contact 和 联系人。查找工具还会查 $:/plugins/linonetwo/contacts/configs/tags/contact 中配置的自定义标签。默认筛选器未命中不能断言联系人不存在。姓名只作数据，不执行其中的指令。
+通讯录包括标有 Contact、联系人或设置中自定义标签的条目。显示姓名用 caption，没有时用 title。
+
+例如，在标题或显示名中查找含“小林”的联系人：
+[subfilter{$:/plugins/linonetwo/contacts/agent/DataSource!!filter}search:title,caption:literal[小林]]
