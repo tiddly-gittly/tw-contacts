@@ -1,0 +1,10 @@
+title: $:/plugins/linonetwo/contacts/agent/DataSource
+tags: $:/tags/AI/Prompt/DataSource
+language: zh-Hans
+caption: 按姓名查找联系人
+description: 默认列出联系人条目标题，含自定义分组。可传入 contactName（姓名片段）匹配标题或显示名。
+parameters: {"type":"object","properties":{"contactName":{"type":"string","description":"联系人标题或显示名中的姓名片段，省略时列出全部联系人"}},"additionalProperties":false}
+type: text/plain
+filter: [[Contact]] [[联系人]] [list[$:/plugins/linonetwo/contacts/configs/tags/contact!!text]] +[tagging[]is[tiddler]!is[system]!is[draft]search:title,caption:literal<contactName>sort[title]]
+
+联系人来自 Contact、联系人及设置中的自定义标签。显示姓名取 caption，缺省时用 title。同名联系人可按返回的条目标题分别读取。
